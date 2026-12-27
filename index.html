@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>First-Principles Programming with Kotlin</title>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+
+  <!-- Docsify Theme -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css" />
+  <!-- KaTeX Math Styling -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css" />
+
+  <style>
+    :root {
+      --theme-color: #7F52FF; /* Kotlin Purple */
+      --kt-purple: #7F52FF;
+      --kt-purple-soft: #f5f1ff;
+      --py-blue: #2563eb;
+      --java-orange: #ea580c;
+      --c-slate: #475569;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --sky: #0284c7;
+      --sky-soft: #f0f9ff;
+    }
+
+    body {
+      font-size: 16px;
+      color: #1e293b;
+    }
+
+    .markdown-section {
+      max-width: 920px;
+      padding-bottom: 4rem;
+    }
+
+    .markdown-section h1 {
+      background: linear-gradient(135deg, #5b21b6 0%, #7F52FF 60%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .markdown-section h2 {
+      border-bottom: 2px solid #ede9fe;
+      padding-bottom: 0.35rem;
+      margin-top: 2.4rem;
+      color: #1e1b4b;
+    }
+
+    /* Styled tables */
+    .markdown-section table {
+      display: table;
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+      margin: 1.25rem 0;
+    }
+    .markdown-section table th {
+      background: #f5f3ff;
+      color: #3b0764;
+      font-weight: 700;
+      border: 1px solid #e2e8f0;
+      padding: 0.65rem 0.85rem;
+      text-align: left;
+    }
+    .markdown-section table td {
+      border: 1px solid #e2e8f0;
+      padding: 0.6rem 0.85rem;
+      vertical-align: top;
+    }
+    .markdown-section table tr:nth-child(even) td {
+      background: #fafafa;
+    }
+
+    /* Interactive Socratic <details> puzzle & answer cards */
+    .markdown-section details {
+      background: var(--kt-purple-soft);
+      border: 1px solid #ddd6fe;
+      border-left: 4px solid var(--kt-purple);
+      border-radius: 8px;
+      padding: 0.85rem 1.1rem;
+      margin: 1rem 0 1.4rem 0;
+      box-shadow: 0 1px 3px rgba(127, 82, 255, 0.07);
+    }
+    .markdown-section details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #5b21b6;
+      user-select: none;
+      outline: none;
+    }
+    .markdown-section details[open] summary {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #ddd6fe;
+    }
+
+    .markdown-section blockquote {
+      border-left: 4px solid var(--kt-purple);
+      background: #faf8ff;
+      padding: 0.85rem 1.15rem;
+      border-radius: 0 8px 8px 0;
+      color: #334155;
+      margin: 1.2rem 0;
+    }
+
+    /* Semantic visual callouts */
+    .callout {
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      margin: 1.25rem 0;
+      border: 1px solid transparent;
+      border-left-width: 5px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .callout-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .callout-hook {
+      background: var(--kt-purple-soft);
+      border-color: #ddd6fe;
+      border-left-color: var(--kt-purple);
+    }
+    .callout-hook .callout-title { color: #5b21b6; }
+
+    .callout-puzzle {
+      background: var(--amber-soft);
+      border-color: #fde68a;
+      border-left-color: var(--amber);
+    }
+    .callout-puzzle .callout-title { color: #92400e; }
+
+    .callout-rule {
+      background: var(--emerald-soft);
+      border-color: #a7f3d0;
+      border-left-color: var(--emerald);
+    }
+    .callout-rule .callout-title { color: #065f46; }
+
+    .callout-trap {
+      background: var(--rose-soft);
+      border-color: #fecdd3;
+      border-left-color: var(--rose);
+    }
+    .callout-trap .callout-title { color: #9f1239; }
+
+    .callout-tutor {
+      background: var(--sky-soft);
+      border-color: #bae6fd;
+      border-left-color: var(--sky);
+    }
+    .callout-tutor .callout-title { color: #075985; }
+
+    /* Visual diagram container (SVGs & Mermaid) */
+    .visual-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+      margin: 1.4rem 0;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      text-align: center;
+      overflow-x: auto;
+    }
+    .visual-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .visual-caption {
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+      color: #64748b;
+      font-style: italic;
+      text-align: center;
+    }
+
+    /* Mermaid containers */
+    .mermaid {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1rem;
+      margin: 1.35rem 0;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      overflow-x: auto;
+    }
+    .mermaid svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Badges / Pills */
+    .badge {
+      display: inline-block;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      vertical-align: middle;
+    }
+    .badge-kt { background: #ede9fe; color: #5b21b6; }
+    .badge-py { background: #dbeafe; color: #1d4ed8; }
+    .badge-java { background: #ffedd5; color: #c2410c; }
+    .badge-c { background: #e2e8f0; color: #334155; }
+    .badge-ok { background: #d1fae5; color: #065f46; }
+    .badge-err { background: #ffe4e6; color: #9f1239; }
+    .badge-warn { background: #fef3c7; color: #92400e; }
+
+    /* Responsive Bento Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.85rem;
+      margin: 1.25rem 0;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 0.95rem 1.05rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      text-align: left;
+    }
+    .card h4 {
+      margin: 0 0 0.4rem 0;
+      font-size: 0.98rem;
+      color: #1e1b4b;
+    }
+    .card p {
+      margin: 0.25rem 0 0 0;
+      font-size: 0.9rem;
+      line-height: 1.48;
+      color: #475569;
+    }
+    .card-purple { border-top: 4px solid #7F52FF; }
+    .card-blue { border-top: 4px solid #2563eb; }
+    .card-emerald { border-top: 4px solid #059669; }
+    .card-amber { border-top: 4px solid #d97706; }
+    .card-rose { border-top: 4px solid #e11d48; }
+
+    /* Scope function / visual 2x2 matrix */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: 120px 1fr 1fr;
+      gap: 0.65rem;
+      margin: 1.25rem 0;
+      align-items: stretch;
+    }
+    .matrix-head {
+      background: #f5f3ff;
+      color: #4c1d95;
+      font-weight: 800;
+      font-size: 0.86rem;
+      border-radius: 8px;
+      padding: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1px solid #ddd6fe;
+    }
+    .matrix-cell {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 0.85rem;
+      text-align: left;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Annotated code anatomy */
+    .anatomy-line {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.02rem;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      line-height: 1.9;
+      text-align: left;
+    }
+    .tok-kw { color: #c084fc; font-weight: 700; }
+    .tok-name { color: #38bdf8; font-weight: 700; }
+    .tok-type { color: #34d399; font-weight: 700; }
+    .tok-def { color: #fbbf24; font-weight: 700; }
+    .tok-str { color: #fb7185; }
+    .tok-dim { color: #94a3b8; }
+
+    .sidebar-nav > ul > li > p {
+      font-weight: 700;
+      margin-top: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">Loading course...</div>
+
+  <script>
+    window.$docsify = {
+      name: 'First-Principles Kotlin',
+      loadSidebar: true,
+      alias: {
+        '/.*/_sidebar.md': '/_sidebar.md'
+      },
+      subMaxLevel: 2,
+      auto2top: true,
+      relativePath: true,
+      requestHeaders: {
+        'cache-control': 'no-cache'
+      },
+      search: {
+        maxAge: 60000,
+        paths: 'auto',
+        placeholder: 'Search lessons, quizzes, terms...',
+        noData: 'No matches found.',
+        depth: 4
+      },
+      copyCode: {
+        buttonText: 'Copy',
+        errorText: 'Error',
+        successText: 'Copied!'
+      },
+      pagination: {
+        previousText: 'Previous',
+        nextText: 'Next',
+        crossChapter: true,
+        crossChapterText: true
+      },
+      plugins: [
+        function (hook) {
+          function renderMermaidNodes(root) {
+            if (!window.mermaid) return;
+            var scope = root || document;
+            // Convert any fenced ```mermaid blocks into <div class="mermaid"> without conflicting with docsify-katex
+            var codeBlocks = scope.querySelectorAll('pre[data-lang="mermaid"], pre > code.lang-mermaid, pre > code.language-mermaid');
+            codeBlocks.forEach(function (el) {
+              var pre = el.tagName === 'PRE' ? el : el.parentElement;
+              if (!pre || !pre.parentNode) return;
+              var codeEl = pre.querySelector('code');
+              var graphText = codeEl ? codeEl.textContent : pre.textContent;
+              var div = document.createElement('div');
+              div.className = 'mermaid';
+              div.textContent = graphText;
+              pre.parentNode.replaceChild(div, pre);
+            });
+
+            // Only render visible mermaid nodes immediately (avoid 0-width SVG inside closed <details>)
+            var nodes = Array.prototype.filter.call(
+              scope.querySelectorAll('.mermaid:not([data-processed])'),
+              function (n) {
+                var parentDetails = n.closest('details');
+                return !parentDetails || parentDetails.open;
+              }
+            );
+            if (nodes.length > 0) {
+              mermaid.run({ nodes: nodes }).catch(function (err) {
+                console.error('Mermaid render error:', err);
+              });
+            }
+          }
+
+          hook.doneEach(function () {
+            renderMermaidNodes(document);
+            // Re-render any mermaid diagrams revealed when opening a <details> card
+            document.querySelectorAll('details').forEach(function (d) {
+              if (!d.dataset.mermaidBound) {
+                d.dataset.mermaidBound = '1';
+                d.addEventListener('toggle', function () {
+                  if (d.open) renderMermaidNodes(d);
+                });
+              }
+            });
+          });
+        }
+      ]
+    };
+  </script>
+
+  <!-- Mermaid v10 (loaded & initialized before Docsify starts rendering) -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'base',
+      themeVariables: {
+        primaryColor: '#ede9fe',
+        primaryTextColor: '#1e1b4b',
+        primaryBorderColor: '#7F52FF',
+        lineColor: '#6366f1',
+        secondaryColor: '#ecfdf5',
+        tertiaryColor: '#fffbeb',
+        fontFamily: 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif'
+      },
+      flowchart: { curve: 'basis', htmlLabels: true }
+    });
+  </script>
+
+  <!-- Core Docsify -->
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
+
+  <!-- Search, Copy Code, Previous/Next Pagination -->
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-copy-code@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-pagination/dist/docsify-pagination.min.js"></script>
+
+  <!-- Syntax Highlighting (Kotlin, Python, Java, Bash, Rust) -->
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-kotlin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-python.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-java.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-bash.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-rust.min.js"></script>
+
+  <!-- KaTeX Math Rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-katex@latest/dist/docsify-katex.js"></script>
+</body>
+</html>

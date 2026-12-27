@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+
+# JVM / Kotlin / Gradle / IDEs
+*.class
+*.jar
+.gradle/
+build/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
